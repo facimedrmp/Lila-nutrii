@@ -1,11 +1,10 @@
 {
   "name": "Lila Nutri",
   "short_name": "Lila Nutri",
-  "description": "Diario personal de alimentación y bienestar",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#f8f5fc",
-  "theme_color": "#8b70bd",
+  "theme_color": "#8065b2",
   "icons": [
     {
       "src": "icon.svg",
