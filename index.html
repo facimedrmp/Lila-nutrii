@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#8b70bd">
+<meta name="description" content="Tu diario personal de alimentación y bienestar">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Lila Nutri</title>
+<style>
+:root{--bg:#f8f5fc;--card:#fff;--ink:#342b43;--muted:#82788f;--purple:#8b70bd;--deep:#6f559f;--pale:#eee7f8;--line:#eee8f4;--pink:#f5e8f2;--green:#e7f2eb;--shadow:0 8px 28px #49336b12}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,sans-serif;padding-bottom:88px}
+header{background:linear-gradient(135deg,#a58bd0,#8065b2);color:white;padding:22px 18px 25px;border-radius:0 0 26px 26px}
+.top{display:flex;align-items:center;justify-content:space-between}.brand{font-size:22px;font-weight:800;letter-spacing:.3px}.date{font-size:12px;opacity:.9;margin-top:4px}
+main{max-width:680px;margin:auto;padding:16px}.panel{background:var(--card);border-radius:20px;padding:16px;margin:0 0 14px;box-shadow:var(--shadow)}
+h2{font-size:17px;margin:0 0 12px}h3{font-size:14px;margin:0 0 8px}.muted{color:var(--muted);font-size:12px}.big{font-size:30px;font-weight:800;line-height:1.15}.sub{font-size:12px;color:var(--muted)}
+.row{display:flex;gap:10px;align-items:center}.between{justify-content:space-between}.grow{flex:1;min-width:0}
+.progress{height:9px;border-radius:20px;background:#f0ebf5;overflow:hidden;margin:10px 0}.progress>i{display:block;height:100%;background:linear-gradient(90deg,#b6a0db,#8065b2);border-radius:20px;width:0}
+.macros{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:14px}.macro{background:#faf8fc;border-radius:13px;padding:9px 5px;text-align:center}.macro b{display:block;font-size:15px}.macro span{font-size:10px;color:var(--muted)}
+.tabs{display:flex;gap:7px;overflow:auto;padding:2px 0 12px}.tab{border:0;background:#eee8f5;color:var(--deep);padding:9px 13px;border-radius:20px;font-weight:650;white-space:nowrap}.tab.active{background:var(--deep);color:white}
+button{font:inherit;cursor:pointer}.primary{background:var(--deep);color:white;border:0;border-radius:13px;padding:12px 15px;font-weight:700}.secondary{background:var(--pale);color:var(--deep);border:0;border-radius:13px;padding:11px 13px;font-weight:650}.smallbtn{border:0;background:transparent;color:var(--deep);font-weight:700;padding:7px}
+input,select{font:inherit;border:1px solid #e8e0ef;border-radius:11px;padding:11px;background:#fff;color:var(--ink);width:100%;min-width:0}label{font-size:12px;color:var(--muted);display:block;margin:9px 0 5px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.meal{padding:12px 0;border-bottom:1px solid var(--line)}.meal:last-child{border:0}.foodline{display:flex;justify-content:space-between;gap:8px;font-size:13px}.chip{background:var(--pale);color:var(--deep);border-radius:20px;padding:4px 8px;font-size:10px}
+.hidden{display:none!important}.empty{text-align:center;padding:20px;color:var(--muted);font-size:13px}.nav{position:fixed;bottom:0;left:0;right:0;background:#ffffffed;backdrop-filter:blur(12px);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 5px calc(9px + env(safe-area-inset-bottom));z-index:5}.nav button{border:0;background:none;color:var(--muted);font-size:11px;display:grid;gap:3px;justify-items:center}.nav button.active{color:var(--deep);font-weight:800}.nav strong{font-size:19px}
+.foodresult{padding:10px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:8px}
+.note{background:#f7f2fb;border-radius:13px;padding:11px;color:#695b7d;font-size:12px;line-height:1.45}
+.photo{width:100%;max-height:220px;object-fit:cover;border-radius:14px;margin-top:10px}
+@media(min-width:600px){main{padding:22px}.macros{gap:12px}}
+</style>
+</head>
+<body>
+<header><div class="top"><div><div class="brand">✿ LILA NUTRI</div><div class="date" id="today"></div></div><div style="font-size:27px">☾</div></div></header>
+<main>
+<section id="home">
+ <div class="panel">
+  <div class="row between"><div><div class="muted">Resumen de hoy</div><div class="big"><span id="kcal">0</span> <span class="sub">kcal</span></div></div><div style="text-align:right"><div class="muted">Objetivo diario</div><div><b id="goalLabel">Sin definir</b> <button class="smallbtn" onclick="editGoal()">Editar</button></div></div></div>
+  <div class="progress"><i id="kcalbar"></i></div><div class="row between muted"><span id="leftLabel">Registrá tu primera comida</span><span id="pct">—</span></div>
+  <div class="macros"><div class="macro"><b id="protein">0 g</b><span>Proteínas</span></div><div class="macro"><b id="carbs">0 g</b><span>Carbohidratos</span></div><div class="macro"><b id="fat">0 g</b><span>Grasas</span></div><div class="macro"><b id="fiber">0 g</b><span>Fibra</span></div></div>
+ </div>
+ <div class="panel"><div class="row between"><h2>Mis comidas</h2><button class="secondary" onclick="showPage('add')">＋ Agregar</button></div><div id="mealList"></div></div>
+ <div class="panel"><div class="row between"><h2>Agua</h2><span class="muted" id="waterLabel">0 / 8 vasos</span></div><div class="row"><button class="secondary" onclick="water(-1)">−</button><div class="progress grow"><i id="waterbar"></i></div><button class="secondary" onclick="water(1)">＋</button></div></div>
+ <div class="note">Los objetivos nutricionales son personales. Esta app no prescribe un déficit calórico ni reemplaza el asesoramiento de un profesional de salud.</div>
+</section>
+<section id="add" class="hidden">
+ <div class="panel"><h2>Agregar alimento</h2>
+  <div class="tabs"><button class="tab active" data-mode="search" onclick="mode('search',this)">Buscar</button><button class="tab" data-mode="manual" onclick="mode('manual',this)">Manual</button><button class="tab" data-mode="barcode" onclick="mode('barcode',this)">Código de barras</button><button class="tab" data-mode="photo" onclick="mode('photo',this)">Foto</button></div>
+  <div id="searchMode"><input id="searchInput" placeholder="Ej. banana, arroz cocido, yogur…" oninput="searchFoods()"><div id="results"></div></div>
+  <div id="manualMode" class="hidden"><div class="formgrid"><div><label>Alimento</label><input id="mname" placeholder="Nombre"></div><div><label>Comida</label><select id="mmeal"><option>Desayuno</option><option>Almuerzo</option><option>Merienda</option><option>Cena</option><option>Colación</option></select></div><div><label>Cantidad (g)</label><input id="mgrams" type="number" value="100" min="1"></div><div><label>Calorías / 100 g</label><input id="mkcal" type="number" min="0" value="0"></div><div><label>Proteínas / 100 g</label><input id="mp" type="number" min="0" step=".1" value="0"></div><div><label>Carbohidratos / 100 g</label><input id="mc" type="number" min="0" step=".1" value="0"></div><div><label>Grasas / 100 g</label><input id="mf" type="number" min="0" step=".1" value="0"></div><div><label>Fibra / 100 g</label><input id="mfi" type="number" min="0" step=".1" value="0"></div></div><button class="primary" style="width:100%;margin-top:13px" onclick="addManual()">Guardar alimento</button></div>
+  <div id="barcodeMode" class="hidden"><p class="muted">Escaneá el código de barras con la cámara o ingresalo manualmente. Los datos provienen de Open Food Facts y pueden estar incompletos.</p><button class="primary" onclick="scanBarcode()">▦ Abrir escáner</button><label>O ingresar código</label><div class="row"><input id="barcodeInput" placeholder="EAN / UPC"><button class="secondary" onclick="lookupBarcode()">Buscar</button></div><video id="video" class="photo hidden" playsinline></video><div id="barcodeMsg" class="muted"></div></div>
+  <div id="photoMode" class="hidden"><p class="muted">Elegí o sacá una foto del plato. La imagen te ayuda a registrar la comida; la identificación automática con IA se incorporará en una siguiente etapa.</p><input id="photoInput" type="file" accept="image/*" capture="environment" onchange="previewPhoto(event)"><img id="photoPreview" class="photo hidden"><label>¿Qué alimentos hay en el plato?</label><input id="photoName" placeholder="Ej. pollo, puré de calabaza y zanahoria"><button class="primary" style="width:100%;margin-top:12px" onclick="photoToManual()">Continuar al registro</button></div>
+ </div>
+</section>
+<section id="progressPage" class="hidden">
+ <div class="panel"><h2>Mi evolución</h2><p class="muted">Registrá tu peso cuando quieras. No hace falta pesarse todos los días.</p><div class="formgrid"><div><label>Fecha</label><input id="wdate" type="date"></div><div><label>Peso (kg)</label><input id="weight" type="number" min="1" step=".1" placeholder="—"></div></div><button class="primary" style="width:100%;margin-top:12px" onclick="addWeight()">Guardar registro</button><div id="weightList" style="margin-top:12px"></div></div>
+ <div class="panel"><h2>Historial de alimentación</h2><div id="history"></div></div>
+</section>
+<section id="settings" class="hidden">
+ <div class="panel"><h2>Preferencias</h2><label>Objetivo diario de energía (kcal), si ya fue indicado para vos</label><input id="goalInput" type="number" min="1" placeholder="Dejar vacío si no tenés objetivo"><button class="primary" style="width:100%;margin-top:10px" onclick="saveGoal()">Guardar objetivo</button><p class="muted">No se propone un objetivo automático: las necesidades energéticas dependen de cada persona.</p></div>
+ <div class="panel"><h2>Datos y privacidad</h2><p class="muted">Tus registros se guardan localmente en este dispositivo. Si borrás los datos del navegador o cambiás de teléfono, podés perderlos. Esta versión no sincroniza entre dispositivos.</p><button class="secondary" onclick="exportData()">Exportar mis registros</button></div>
+ <div class="panel"><h2>Acerca de Lila Nutri</h2><p class="muted">Versión inicial · Las estimaciones de alimentos y porciones pueden variar según preparación, marca y cantidad real.</p></div>
+</section>
+</main>
+<nav class="nav"><button class="active" data-page="home" onclick="showPage('home')"><strong>⌂</strong>Inicio</button><button data-page="add" onclick="showPage('add')"><strong>＋</strong>Comidas</button><button data-page="progressPage" onclick="showPage('progressPage')"><strong>▥</strong>Progreso</button><button data-page="settings" onclick="showPage('settings')"><strong>⚙</strong>Ajustes</button></nav>
+<script>
+const $=id=>document.getElementById(id);
+const today=()=>new Date().toISOString().slice(0,10);
+let db=JSON.parse(localStorage.getItem('lilaDB')||'{"entries":[],"weights":[],"water":{},"goal":null}');
+const foods=[
+['Banana',89,1.1,22.8,.3,2.6],['Manzana',52,.3,13.8,.2,2.4],['Huevo',143,12.6,.7,9.5,0],['Arroz blanco cocido',130,2.7,28.2,.3,.4],['Pollo pechuga cocida',165,31,0,3.6,0],['Avena seca',389,16.9,66.3,6.9,10.6],['Leche entera',61,3.2,4.8,3.3,0],['Yogur natural',61,3.5,4.7,3.3,0],['Papa hervida',87,1.9,20.1,.1,1.8],['Lentejas cocidas',116,9,20.1,.4,7.9],['Calabaza cocida',34,1.3,8.1,.1,2],['Zanahoria cocida',35,.8,8.2,.2,3],['Pan integral',247,13,41,4.2,7],['Tomate',18,.9,3.9,.2,1.2],['Palta',160,2,8.5,14.7,6.7],['Almendras',579,21.2,21.6,49.9,12.5]
+].map(x=>({name:x[0],kcal:x[1],p:x[2],c:x[3],f:x[4],fi:x[5]}));
+function save(){localStorage.setItem('lilaDB',JSON.stringify(db));render()}
+function dayEntries(){return db.entries.filter(e=>e.date===today())}
+function totals(arr){return arr.reduce((a,e)=>{for(let k of ['kcal','p','c','f','fi'])a[k]+=Number(e[k]||0);return a},{kcal:0,p:0,c:0,f:0,fi:0})}
+function render(){
+ $('today').textContent=new Date().toLocaleDateString('es-AR',{weekday:'long',day:'numeric',month:'long'});
+ let t=totals(dayEntries());$('kcal').textContent=Math.round(t.kcal);$('protein').textContent=t.p.toFixed(1)+' g';$('carbs').textContent=t.c.toFixed(1)+' g';$('fat').textContent=t.f.toFixed(1)+' g';$('fiber').textContent=t.fi.toFixed(1)+' g';
+ $('goalLabel').textContent=db.goal?db.goal+' kcal':'Sin definir';$('kcalbar').style.width=db.goal?Math.min(100,t.kcal/db.goal*100)+'%':'0%';$('leftLabel').textContent=db.goal?Math.round(db.goal-t.kcal)+' kcal restantes':'Podés definir un objetivo en Ajustes';$('pct').textContent=db.goal?Math.round(t.kcal/db.goal*100)+'%':'—';
+ $('mealList').innerHTML=['Desayuno','Almuerzo','Merienda','Cena','Colación'].map(m=>{let a=dayEntries().filter(e=>e.meal===m);return `<div class="meal"><div class="row between"><b>${m}</b><span class="muted">${Math.round(totals(a).kcal)} kcal</span></div>${a.length?a.map((e)=>`<div class="foodline"><span>${esc(e.name)} · ${e.grams} g</span><span>${Math.round(e.kcal)} kcal <button class="smallbtn" onclick="removeEntry('${e.id}')">×</button></span></div>`).join(''):'<div class="muted">Todavía no hay alimentos</div>'}</div>`}).join('');
+ let w=db.water[today()]||0;$('waterLabel').textContent=w+' / 8 vasos';$('waterbar').style.width=Math.min(100,w/8*100)+'%';
+ $('weightList').innerHTML=db.weights.slice().reverse().slice(0,8).map(x=>`<div class="foodline" style="padding:7px 0"><span>${x.date}</span><b>${x.weight} kg</b></div>`).join('')||'<div class="empty">Todavía no hay registros</div>';
+ let days=[...new Set(db.entries.map(e=>e.date))].sort().reverse().slice(0,7);$('history').innerHTML=days.map(d=>`<div class="foodline" style="padding:8px 0"><span>${d}</span><b>${Math.round(totals(db.entries.filter(e=>e.date===d)).kcal)} kcal</b></div>`).join('')||'<div class="empty">Tu historial aparecerá acá</div>';
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function showPage(p){['home','add','progressPage','settings'].forEach(x=>$(x).classList.toggle('hidden',x!==p));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));if(p==='progressPage'){$('wdate').value=today()}}
+function mode(m,el){['search','manual','barcode','photo'].forEach(x=>$(x+'Mode').classList.toggle('hidden',x!==m));document.querySelectorAll('.tabs .tab').forEach(b=>b.classList.toggle('active',b.dataset.mode===m));if(m!=='barcode')stopScan()}
+function searchFoods(){let q=$('searchInput').value.toLowerCase();let a=foods.filter(f=>f.name.toLowerCase().includes(q));$('results').innerHTML=q?a.map((f,i)=>`<div class="foodresult"><div><b>${esc(f.name)}</b><div class="muted">${f.kcal} kcal · por 100 g</div></div><button class="secondary" onclick="chooseFood(${foods.indexOf(f)})">Agregar</button></div>`).join(''):'<div class="empty">Escribí para buscar alimentos frecuentes</div>'}
+function chooseFood(i){let f=foods[i];$('mname').value=f.name;$('mkcal').value=f.kcal;$('mp').value=f.p;$('mc').value=f.c;$('mf').value=f.f;$('mfi').value=f.fi;mode('manual',document.querySelector('[data-mode=manual]'))}
+function addManual(){let name=$('mname').value.trim(),g=Number($('mgrams').value);if(!name||g<=0){alert('Ingresá un alimento y una cantidad válida.');return}let factor=g/100;db.entries.push({id:String(Date.now()),date:today(),meal:$('mmeal').value,name,grams:g,kcal:Number($('mkcal').value)*factor,p:Number($('mp').value)*factor,c:Number($('mc').value)*factor,f:Number($('mf').value)*factor,fi:Number($('mfi').value)*factor});save();$('mname').value='';$('mgrams').value=100;showPage('home')}
+function removeEntry(id){db.entries=db.entries.filter(e=>e.id!==id);save()}
+function water(n){db.water[today()]=Math.max(0,Math.min(30,(db.water[today()]||0)+n));save()}
+function editGoal(){$('goalInput').value=db.goal||'';showPage('settings')}
+function saveGoal(){let v=Number($('goalInput').value);db.goal=v>0?v:null;save();showPage('home')}
+async function lookupBarcode(){let code=$('barcodeInput').value.trim();if(!code){$('barcodeMsg').textContent='Ingresá un código.';return} $('barcodeMsg').textContent='Buscando producto…';try{let r=await fetch('https://world.openfoodfacts.org/api/v2/product/'+encodeURIComponent(code)+'.json');let j=await r.json();if(j.status!==1)throw Error('No se encontró el producto.');let p=j.product,n=p.product_name_es||p.product_name||'Producto sin nombre',nut=p.nutriments||{};$('mname').value=n;$('mkcal').value=nut['energy-kcal_100g']||nut['energy-kcal']||0;$('mp').value=nut.proteins_100g||0;$('mc').value=nut.carbohydrates_100g||0;$('mf').value=nut.fat_100g||0;$('mfi').value=nut.fiber_100g||0;$('barcodeMsg').textContent='Producto encontrado. Revisá los datos y la porción antes de guardar.';mode('manual',document.querySelector('[data-mode=manual]'))}catch(e){$('barcodeMsg').textContent=e.message+' Podés cargarlo manualmente.'}}
+let stream=null,scanLoop=false;
+async function scanBarcode(){if(!('BarcodeDetector'in window)){alert('Este navegador no permite escanear códigos. Podés ingresarlo manualmente.');return}try{let detector=new BarcodeDetector({formats:['ean_13','ean_8','upc_a','upc_e']});stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});let v=$('video');v.srcObject=stream;v.classList.remove('hidden');await v.play();scanLoop=true;async function tick(){if(!scanLoop)return;try{let codes=await detector.detect(v);if(codes.length){$('barcodeInput').value=codes[0].rawValue;stopScan();lookupBarcode();return}}catch(e){}requestAnimationFrame(tick)}tick()}catch(e){alert('No se pudo abrir la cámara. Revisá los permisos del navegador.')}}function stopScan(){scanLoop=false;if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}$('video').classList.add('hidden')}
+function previewPhoto(e){let f=e.target.files[0];if(!f)return;$('photoPreview').src=URL.createObjectURL(f);$('photoPreview').classList.remove('hidden')}
+function photoToManual(){let n=$('photoName').value.trim();if(!n){alert('Contanos qué alimentos aparecen en la foto para poder registrarlos.');return}$('mname').value=n;mode('manual',document.querySelector('[data-mode=manual]'))}
+function addWeight(){let w=Number($('weight').value),d=$('wdate').value||today();if(w<=0){alert('Ingresá un peso válido.');return}db.weights.push({date:d,weight:w});db.weights.sort((a,b)=>a.date.localeCompare(b.date));$('weight').value='';save()}
+function exportData(){let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='lila-nutri-registros.json';a.click();URL.revokeObjectURL(a.href)}
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+render();searchFoods();
+</script>
+</body></html>
